@@ -45,7 +45,7 @@ EXPECTED_SCHEMA = StructType(
     ]
 )
 
-def test_detect_price_changes(spark: SparkSession, snapshots: DataFrame, expected: DataFrame) -> None:
+def test_detect_price_changes(spark: SparkSession, snapshots: list[tuple], expected: list[tuple]) -> None:
     snapshots_df = spark.createDataFrame(snapshots, PRODUCT_SCHEMA)
     expected_df = spark.createDataFrame(expected, EXPECTED_SCHEMA)
 
