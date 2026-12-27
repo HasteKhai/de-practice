@@ -1,7 +1,7 @@
 import pytest
 from pyspark.sql.types import StructField, StructType, StringType, DateType, DoubleType, ArrayType, IntegerType, LongType
-from datetime import datetime, date
-from pyspark.sql import DataFrame, SparkSession
+from datetime import date
+from pyspark.sql import SparkSession
 from pyspark.testing.utils import assertDataFrameEqual
 from src.de_practice.problems.product_daily_revenue import product_daily_revenue
 

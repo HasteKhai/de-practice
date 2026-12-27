@@ -1,7 +1,7 @@
 import pytest
 from pyspark.sql.types import StructField, StructType, StringType, DateType, DoubleType, TimestampType
 from datetime import datetime, date
-from pyspark.sql import DataFrame, SparkSession
+from pyspark.sql import SparkSession
 from pyspark.testing.utils import assertDataFrameEqual
 from src.de_practice.problems.price_changes import detect_price_changes
 
