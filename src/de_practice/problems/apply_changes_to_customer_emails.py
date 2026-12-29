@@ -29,7 +29,7 @@ def apply_changes(current: DataFrame, changes: DataFrame) -> DataFrame:
         current_tagged.unionByName(changes_tagged, allowMissingColumns=True)
         .withColumn("_rn", F.row_number().over(win))
         .filter((F.col("_rn") == 1) & (F.col("_op") != "delete"))
-        .drop("_event_date", "_op", "_priority", "rn", "op")
+        .drop("_event_date", "_op", "_priority", "_rn", "op")
     )
 
     return result

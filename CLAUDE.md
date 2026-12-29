@@ -9,7 +9,7 @@ Goal: write data logic by hand without blanking on an empty page.
 Focus: general data engineering problem-solving in PySpark (DataFrame API), not tied to any platform.
 
 ## The method I'm practicing
-1. Write concrete input/output examples (as tests)
+1. Start from concrete input/output examples (Claude writes the starting tests; I read them and add my own edge cases)
 2. Write the steps in plain English comments
 3. Pick the operation based on the need (latest/rank per key → window, lookup → join, uniqueness → dropDuplicates/distinct)
 4. Get the simplest version working
@@ -22,10 +22,10 @@ The goal is writing code at an efficient pace, not polishing one problem.
 
 | Minutes | Step |
 |---|---|
-| 0–5 | 2–3 tests: happy path + one edge case |
+| 0–5 | Read the rules and tests, work one example out by hand |
 | 5–8 | Steps as plain-English comments |
 | 8–23 | Code until tests pass |
-| 23–30 | 1–2 more edge-case tests, fix or note them |
+| 23–30 | Add 1–2 edge-case tests of my own, fix or note them |
 
 - When time is up, stop. Leave a `# Known gaps:` comment instead of extending the session.
 - Ask for a review at the end, not during the session.
@@ -37,7 +37,8 @@ The goal is writing code at an efficient pace, not polishing one problem.
   1. A question that points me at what I'm missing
   2. Which data structure or approach to consider
   3. Pseudocode for one step only, if I ask again
-- You may help with tests in `tests/` only when I ask.
+- With each new problem, write its unit tests in `tests/`: happy path plus the edge cases the rules define. Give the rules in chat, and don't create the solution file.
+- After that, change tests only when I ask.
 
 ## When I ask for a review
 Review like a senior data engineer. In order:
