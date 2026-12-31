@@ -3,7 +3,7 @@ from pyspark.sql import SparkSession
 from pyspark.sql.types import DoubleType, StringType, StructField, StructType
 from pyspark.testing.utils import assertDataFrameEqual
 
-from de_practice.problems.reconcile_orders import reconcile_orders
+from de_practice.problems.reconcile import reconcile_orders
 
 ORDERS_SCHEMA = StructType(
     [
